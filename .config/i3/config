@@ -376,6 +376,26 @@ bindsym $mod+a workspace number $wsA
 bindsym $mod+Shift+a move container to workspace number $wsA
 exec_always --no-startup-id ~/.config/i3/scripts/app-on-ws-init.py --workspace $wsA --command i3-sensible-terminal
 
+# --- Y,U,I are terminals
+
+# Terminal Y
+set $wsY "15-Y"
+bindsym $mod+y workspace number $wsY
+bindsym $mod+Shift+y move container to workspace number $wsY
+exec_always --no-startup-id ~/.config/i3/scripts/app-on-ws-init.py --workspace $wsY --command i3-sensible-terminal
+
+# Terminal U
+set $wsU "16-U"
+bindsym $mod+u workspace number $wsU
+bindsym $mod+Shift+u move container to workspace number $wsU
+exec_always --no-startup-id ~/.config/i3/scripts/app-on-ws-init.py --workspace $wsU --command i3-sensible-terminal
+
+# Terminal I
+set $wsI "17-I"
+bindsym $mod+i workspace number $wsI
+bindsym $mod+Shift+i move container to workspace number $wsI
+exec_always --no-startup-id ~/.config/i3/scripts/app-on-ws-init.py --workspace $wsI --command i3-sensible-terminal
+
 # --- V,C,X,Z,B -> are Browsers
 set $wsV "21-Vhome"
 bindsym $mod+v workspace number $wsV
@@ -747,4 +767,3 @@ exec --no-startup-id i3-msg workspace $ws1
 #   [NEW] Device 45:77:06:A6:E9:F1 45-77-06-A6-E9-F1
 #   [bluetooth]# pair DA:86:B3:D1:C3:AC <-- input
 #   [Glove80]# trust DA:86:B3:D1:C3:AC <-- input
-

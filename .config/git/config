@@ -25,6 +25,14 @@
     preloadindex = true
     fscache = true
     editor = nvim
+# -----------------------------------------------------------------------------
+# PUSH
+[push]
+    # When you try push to origin, and does not exist on origin, saves the second command
+    # on the first push:
+    #   - git checkout -b feature/foo
+    #   - git push -u origin feature/foo
+    autoSetupRemote = true
 
 # -----------------------------------------------------------------------------
 # DIFF TOOL
