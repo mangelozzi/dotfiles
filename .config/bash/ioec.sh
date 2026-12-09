@@ -43,7 +43,24 @@ alias cdw='cd /mnt/c/work/'
 # Angular (next/gw2) start
 # Warning: will keep serving old app if there are errors
 alias pmrn="clear; npm run ng serve -- --no-live-reload --hmr=false"
-alias pmr="clear; npm run ng cache clean; npm run ng serve"
+# alias pmr="clear; npm run ng cache clean; npm run ng serve"
+pmr() {
+    case "$PWD/" in
+        */Gateway.Client/*)
+            npm run server "$@"
+            ;;
+        */Gateway.NextClient/*)
+            clear
+            npm run ng cache clean
+            npm run ng serve "$@"
+            ;;
+        *)
+            command pmr "$@"
+            ;;
+    esac
+}
+
+
 ng serve --hmr --no-live-reload
 alias build="npm run ng build"
 

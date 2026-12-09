@@ -44,7 +44,7 @@ local function angular_component_switcher(context, goto_type, file)
     -- GATEWAY
     local info = utils.get_file_path_info(file)
     local base = info.path
-    local component_name = info.dir
+    local component_name = info.name:match("^(.+)%.[^.]+%.[^.]+$") or info.dir
     local component_type = utils.get_second_to_last_extension(file) or "component"
     local dir = base .. "/"
     if goto_type == "javascript" then
