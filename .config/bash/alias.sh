@@ -127,8 +127,8 @@ alias gnb='git checkout -b $1; git push -u origin $1;'
 # ---
 alias gpom='git pull origin master:master'
 # ---
-alias gp='git push'
-alias gP='git pull'
+alias gph='git push'
+alias gpl='git pull'
 alias gm='git commit --amend --no-edit'
 alias gmp='git commit --amend --no-edit && git push -f'
 # Show a list of patched changes in the file, e.g. gp foo.txt
