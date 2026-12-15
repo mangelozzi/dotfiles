@@ -246,3 +246,15 @@ fuji() {
         ffmpeg -f mjpeg -i - -pix_fmt yuv420p -s 640x480 -f v4l2 "$dev"
 }
 
+# When copying from phone gets slow
+alias mtprestart='(
+    pkill -u "$UID" -x gvfsd-mtp
+    sleep 3
+    phone=$(gio mount -li | grep -oP "activation_root=\Kmtp://\S+" | head -n 1)
+    if [[ -z "$phone" ]]; then
+        echo "No MTP device detected."
+        exit 1
+    fi
+    echo "Remounting $phone"
+    gio mount "$phone"
+)'
